@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="calculator">
+
+        <h1>CalcX</h1>
+
+        <input type="text" id="display" disabled>
+
+        <div class="buttons">
+
+            <!-- Top Row -->
+            <button id="saveBtn" title="Save Value">⭐</button>
+            <button id="featureBtn" title="Features">⚙️</button>
+            <button>C</button>
+            <button>⌫</button>
+            <button>%</button>
+            <button>÷</button>
+
+            <!-- Numbers -->
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>×</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>-</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>+</button>
+
+            <button class="zero">0</button>
+            <button>.</button>
+            <button>=</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FEATURES PAGE -->
+
+<div id="features" style="display:none;">
+
+    <h2>⚙️ Features</h2>
+
+    <button id="historyBtn">📜 History</button>
+    <button id="savedBtn">⭐ Saved Values</button>
+    <button id="tempBtn">🌡 Temperature Converter</button>
+    <button id="aboutBtn">ℹ️ About CalcX</button>
+
+    <br><br>
+
+    <button id="backBtn">⬅ Back</button>
+
+</div>
+
+<!-- HISTORY -->
+
+<div id="historyPage" style="display:none;">
+
+    <h2>📜 History</h2>
+
+    <div id="historyList">
+        No history yet.
+    </div>
+
+    <br>
+
+    <button class="backHome">⬅ Back</button>
+
+</div>
+
+<!-- SAVED VALUES -->
+
+<div id="savedPage" style="display:none;">
+
+    <h2>⭐ Saved Values</h2>
+
+    <div id="savedList">
+        No saved values.
+    </div>
+
+    <br>
+
+    <button class="backHome">⬅ Back</button>
+
+</div>
+
+<!-- TEMPERATURE CONVERTER -->
+
+<div id="converter" style="display:none;">
+
+    <h2>🌡 Temperature Converter</h2>
+
+    <input
+        type="number"
+        id="tempInput"
+        placeholder="Enter Temperature">
+
+    <br><br>
+
+    <select id="conversionType">
+        <option value="ctof">
+            Celsius → Fahrenheit
+        </option>
+
+        <option value="ftoc">
+            Fahrenheit → Celsius
+        </option>
+    </select>
+
+    <br><br>
+
+    <button onclick="convertTemp()">
+        Convert
+    </button>
+
+    <h3 id="result"></h3>
+
+    <button class="backHome">
+        ⬅ Back
+    </button>
+
+</div>
+
+<!-- ABOUT -->
+
+<div id="aboutPage" style="display:none;">
+
+    <h2>ℹ️ About CalcX</h2>
+
+    <p>
+
+        <strong>CalcX</strong> is a modern calculator built using
+        HTML, CSS and JavaScript.
+
+        <br><br>
+
+        Features include:
+
+        <br>⭐ Save Values
+        <br>📜 History
+        <br>🌡 Temperature Converter
+        <br>% Percentage
+        <br>⌫ Backspace
+
+        <br><br>
+
+        Version 2.0
+
+        <br><br>
+
+        <strong>Created by Musa ❤️</strong>
+
+    </p>
+
+    <button class="backHome">
+        ⬅ Back
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
