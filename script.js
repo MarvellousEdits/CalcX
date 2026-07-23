@@ -1,100 +1,39 @@
-// ===============================
-// CalcX Pro - Part 1
-// Calculator Logic
-// ===============================
+let display = document.getElementById("display");
 
-const display = document.getElementById("display");
+let history = JSON.parse(localStorage.getItem("history")) || [];
+let saved = JSON.parse(localStorage.getItem("saved")) || [];
 
-const buttons = document.querySelectorAll(".buttons button");
 
-let history = [];
-let savedValues = [];
+// =====================
+// CALCULATOR
+// =====================
 
-buttons.forEach(button => {
+function addValue(value){
+    display.value += value;
+}
 
-    button.addEventListener("click", () => {
 
-        const value = button.textContent;
+function clearDisplay(){
+    display.value = "";
+}
 
-        switch(value){
 
-            case "C":
+function deleteLast(){
+    display.value = display.value.slice(0,-1);
+}
 
-                display.value = "";
-                break;
-
-            case "⌫":
-
-                display.value = display.value.slice(0,-1);
-                break;
-
-            case "=":
-
-                calculate();
-                break;
-
-            case "%":
-
-                percentage();
-                break;
-
-            case "×":
-
-                display.value += "*";
-                break;
-
-            case "÷":
-
-                display.value += "/";
-                break;
-
-            case "⭐":
-
-                saveCurrentValue();
-                break;
-
-            case "⚙️":
-
-                openFeatures();
-                break;
-
-            default:
-
-                display.value += value;
-
-        }
-
-    });
-
-});
 
 function calculate(){
 
     try{
 
-        const expression = display.value;
+        let result = eval(display.value);
 
-        const answer = eval(expression);
+        history.push(display.value + " = " + result);
 
-        history.push(expression + " = " + answer);
+        localStorage.setItem("history",JSON.stringify(history));
 
-        display.value = answer;
-
-    }
-
-    catch{
-
-        display.value = "Error";
-
-    }
-
-}
-
-function percentage(){
-
-    try{
-
-        display.value = eval(display.value)/100;
+        display.value = result;
 
     }
 
@@ -106,199 +45,179 @@ function percentage(){
 
 }
 
-function saveCurrentValue(){
+
+// =====================
+// SAVE
+// =====================
+
+function saveResult(){
 
     if(display.value !== ""){
 
-        savedValues.push(display.value);
+        saved.push(display.value);
 
-        alert("⭐ Value Saved!");
+        localStorage.setItem("saved",JSON.stringify(saved));
+
+        alert("Saved!");
 
     }
 
-}// ===============================
-// CalcX Pro - Part 2
-// Features Menu
-// ===============================
+}
 
-const calculator = document.querySelector(".calculator");
 
-const features = document.getElementById("features");
-const historyPage = document.getElementById("historyPage");
-const savedPage = document.getElementById("savedPage");
-const converter = document.getElementById("converter");
-const aboutPage = document.getElementById("aboutPage");
+// =====================
+// HISTORY
+// =====================
 
-function hideAllPages(){
+function openHistory(){
 
-    calculator.style.display = "none";
-    features.style.display = "none";
-    historyPage.style.display = "none";
-    savedPage.style.display = "none";
-    converter.style.display = "none";
-    aboutPage.style.display = "none";
+    document.getElementById("historyPage").style.display="block";
+
+    let list=document.getElementById("historyList");
+
+    list.innerHTML="";
+
+    history.forEach(item=>{
+
+        list.innerHTML += item+"<br>";
+
+    });
 
 }
+
+
+function openSaved(){
+
+    document.getElementById("savedPage").style.display="block";
+
+    let list=document.getElementById("savedList");
+
+    list.innerHTML="";
+
+    saved.forEach(item=>{
+
+        list.innerHTML += item+"<br>";
+
+    });
+
+}
+
+
+// =====================
+// CLOSE WINDOWS
+// =====================
+
+function closePages(){
+
+    document.querySelectorAll(
+    "#features,#historyPage,#savedPage,#converter,#aboutPage,#themePage"
+    )
+    .forEach(page=>{
+
+        page.style.display="none";
+
+    });
+
+}
+
+
+// =====================
+// FEATURES
+// =====================
 
 function openFeatures(){
 
-    hideAllPages();
-
-    features.style.display = "block";
+    document.getElementById("features").style.display="block";
 
 }
 
-document.getElementById("backBtn").onclick = function(){
 
-    hideAllPages();
+// =====================
+// CONVERTER
+// =====================
 
-    calculator.style.display = "block";
+function openConverter(){
 
-};
+    document.getElementById("converter").style.display="block";
 
-document.querySelectorAll(".backHome").forEach(button=>{
+}
 
-    button.onclick=function(){
 
-        hideAllPages();
+function convert(){
 
-        calculator.style.display="block";
+    let value =
+    Number(document.getElementById("tempInput").value);
 
-    };
+    let type =
+    document.getElementById("conversionType").value;
 
-});
-
-document.getElementById("historyBtn").onclick=function(){
-
-    hideAllPages();
-
-    historyPage.style.display="block";
-
-    const historyList=document.getElementById("historyList");
-
-    if(history.length===0){
-
-        historyList.innerHTML="No history yet.";
-
-    }
-
-    else{
-
-        historyList.innerHTML=history.join("<br>");
-
-    }
-
-};
-
-document.getElementById("savedBtn").onclick=function(){
-
-    hideAllPages();
-
-    savedPage.style.display="block";
-
-    const savedList=document.getElementById("savedList");
-
-    if(savedValues.length===0){
-
-        savedList.innerHTML="No saved values.";
-
-    }
-
-    else{
-
-        savedList.innerHTML=savedValues.join("<br>");
-
-    }
-
-};
-
-document.getElementById("aboutBtn").onclick=function(){
-
-    hideAllPages();
-
-    aboutPage.style.display="block";
-
-};
-
-document.getElementById("tempBtn").onclick=function(){
-
-    hideAllPages();
-
-    converter.style.display="block";
-
-}; // ===============================
-// CalcX Pro - Part 3
-// Temperature Converter
-// ===============================
-
-function convertTemp(){
-
-    const temp = Number(document.getElementById("tempInput").value);
-
-    const type = document.getElementById("conversionType").value;
 
     let answer;
 
-    if(type === "ctof"){
 
-        answer = (temp * 9 / 5) + 32;
+    if(type==="CtoF"){
 
-        document.getElementById("result").innerHTML =
-        answer.toFixed(2) + " °F";
+        answer=(value*9/5)+32;
 
     }
 
     else{
 
-        answer = (temp - 32) * 5 / 9;
-
-        document.getElementById("result").innerHTML =
-        answer.toFixed(2) + " °C";
+        answer=(value-32)*5/9;
 
     }
+
+
+    alert("Result: "+answer);
 
 }
 
-// ===============================
-// Keyboard Support
-// ===============================
 
-document.addEventListener("keydown", function(event){
+// =====================
+// ABOUT
+// =====================
 
-    const key = event.key;
+function openAbout(){
 
-    if("0123456789+-*/.".includes(key)){
+    document.getElementById("aboutPage").style.display="block";
 
-        display.value += key;
+}
 
-    }
 
-    else if(key === "Enter"){
+// =====================
+// THEMES
+// =====================
 
-        calculate();
+function openTheme(){
 
-    }
+    document.getElementById("themePage").style.display="block";
 
-    else if(key === "Backspace"){
+}
 
-        display.value = display.value.slice(0,-1);
 
-    }
+function marvellousTheme(){
 
-    else if(key === "Escape"){
+    document.body.className="marvellous";
 
-        display.value = "";
+}
 
-    }
 
-});
+function sakuraTheme(){
 
-// ===============================
-// Startup
-// ===============================
+    document.body.className="sakura";
 
-hideAllPages();
+}
 
-calculator.style.display = "block";
 
-console.log("CalcX Pro Loaded Successfully!");
+function galaxyTheme(){
+
+    document.body.className="galaxy";
+
+}
+
+
+function defaultTheme(){
+
+    document.body.className="";
+
+}

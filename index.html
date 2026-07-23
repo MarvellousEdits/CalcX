@@ -1,181 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalcX</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MarvellousCalc</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
+
+
 <body>
 
 <div class="container">
 
-    <div class="calculator">
+<div class="calculator">
+<h1>MarvellousCalc</h1>
+<input type="text" id="display" readonly>
 
-        <h1>CalcX</h1>
 
-        <input type="text" id="display" disabled>
+<div class="buttons">
 
-        <div class="buttons">
+<button onclick="clearDisplay()">C</button>
+<button onclick="deleteLast()">DEL</button>
+<button onclick="addValue('%')">%</button>
+<button onclick="addValue('/')">÷</button>
 
-            <!-- Top Row -->
-            <button id="saveBtn" title="Save Value">⭐</button>
-            <button id="featureBtn" title="Features">⚙️</button>
-            <button>C</button>
-            <button>⌫</button>
-            <button>%</button>
-            <button>÷</button>
 
-            <!-- Numbers -->
-            <button>7</button>
-            <button>8</button>
-            <button>9</button>
-            <button>×</button>
+<button onclick="addValue('7')">7</button>
+<button onclick="addValue('8')">8</button>
+<button onclick="addValue('9')">9</button>
+<button onclick="addValue('*')">×</button>
 
-            <button>4</button>
-            <button>5</button>
-            <button>6</button>
-            <button>-</button>
 
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>+</button>
+<button onclick="addValue('4')">4</button>
+<button onclick="addValue('5')">5</button>
+<button onclick="addValue('6')">6</button>
+<button onclick="addValue('-')">−</button>
 
-            <button class="zero">0</button>
-            <button>.</button>
-            <button>=</button>
 
-        </div>
+<button onclick="addValue('1')">1</button>
+<button onclick="addValue('2')">2</button>
+<button onclick="addValue('3')">3</button>
+<button onclick="addValue('+')">+</button>
 
-    </div>
+
+<button class="zero" onclick="addValue('0')">0</button>
+<button onclick="addValue('.')">.</button>
+<button onclick="calculate()">=</button>
+
+
+<!-- SAME SIZE BUTTONS -->
+
+<button id="saveBtn" onclick="saveResult()">Save</button>
+
+<button id="featureBtn" onclick="openFeatures()">Features</button>
+
 
 </div>
+
+
+</div>
+
+</div>
+
+
 
 <!-- FEATURES PAGE -->
 
-<div id="features" style="display:none;">
+<div id="features">
 
-    <h2>⚙️ Features</h2>
+<h2>Features</h2>
 
-    <button id="historyBtn">📜 History</button>
-    <button id="savedBtn">⭐ Saved Values</button>
-    <button id="tempBtn">🌡 Temperature Converter</button>
-    <button id="aboutBtn">ℹ️ About CalcX</button>
+<button onclick="openHistory()">History</button>
 
-    <br><br>
+<button onclick="openSaved()">Saved</button>
 
-    <button id="backBtn">⬅ Back</button>
+<button onclick="openConverter()">Temperature Converter</button>
+
+<button onclick="openTheme()">Themes</button>
+
+<button onclick="openAbout()">About</button>
+
+<button onclick="closePages()">Close</button>
 
 </div>
+
+
 
 <!-- HISTORY -->
 
-<div id="historyPage" style="display:none;">
+<div id="historyPage">
 
-    <h2>📜 History</h2>
+<h2>History</h2>
 
-    <div id="historyList">
-        No history yet.
-    </div>
+<div id="historyList"></div>
 
-    <br>
-
-    <button class="backHome">⬅ Back</button>
+<button onclick="closePages()">Close</button>
 
 </div>
 
-<!-- SAVED VALUES -->
 
-<div id="savedPage" style="display:none;">
 
-    <h2>⭐ Saved Values</h2>
+<!-- SAVED -->
 
-    <div id="savedList">
-        No saved values.
-    </div>
+<div id="savedPage">
 
-    <br>
+<h2>Saved Results</h2>
 
-    <button class="backHome">⬅ Back</button>
+<div id="savedList"></div>
+
+<button onclick="closePages()">Close</button>
 
 </div>
 
-<!-- TEMPERATURE CONVERTER -->
 
-<div id="converter" style="display:none;">
 
-    <h2>🌡 Temperature Converter</h2>
+<!-- CONVERTER -->
 
-    <input
-        type="number"
-        id="tempInput"
-        placeholder="Enter Temperature">
+<div id="converter">
 
-    <br><br>
+<h2>Temperature Converter</h2>
 
-    <select id="conversionType">
-        <option value="ctof">
-            Celsius → Fahrenheit
-        </option>
+<input id="tempInput" placeholder="Enter temperature">
 
-        <option value="ftoc">
-            Fahrenheit → Celsius
-        </option>
-    </select>
 
-    <br><br>
+<select id="conversionType">
 
-    <button onclick="convertTemp()">
-        Convert
-    </button>
+<option value="CtoF">Celsius to Fahrenheit</option>
 
-    <h3 id="result"></h3>
+<option value="FtoC">Fahrenheit to Celsius</option>
 
-    <button class="backHome">
-        ⬅ Back
-    </button>
+</select>
+
+
+<button onclick="convert()">Convert</button>
+
+<button onclick="closePages()">Close</button>
 
 </div>
+
+
 
 <!-- ABOUT -->
 
-<div id="aboutPage" style="display:none;">
+<div id="aboutPage">
 
-    <h2>ℹ️ About CalcX</h2>
+<h2>About CalcX</h2>
 
-    <p>
+<p>
+CalcX is a modern calculator with history,
+saved results, themes and temperature conversion.
+</p>
 
-        <strong>CalcX</strong> is a modern calculator built using
-        HTML, CSS and JavaScript.
-
-        <br><br>
-
-        Features include:
-
-        <br>⭐ Save Values
-        <br>📜 History
-        <br>🌡 Temperature Converter
-        <br>% Percentage
-        <br>⌫ Backspace
-
-        <br><br>
-
-        Version 2.0
-
-        <br><br>
-
-        <strong>Created by Musa ❤️</strong>
-
-    </p>
-
-    <button class="backHome">
-        ⬅ Back
-    </button>
+<button onclick="closePages()">Close</button>
 
 </div>
+
+
+
+<!-- THEMES -->
+
+<div id="themePage">
+
+<h2>Themes</h2>
+
+<button class="themeButton" onclick="marvellousTheme()">
+MarvellousEdits
+</button>
+
+<button class="themeButton" onclick="sakuraTheme()">
+Sakura
+</button>
+
+<button class="themeButton" onclick="galaxyTheme()">
+Galaxy
+</button>
+
+<button class="themeButton" onclick="defaultTheme()">
+Default
+</button>
+
+<button onclick="closePages()">Close</button>
+
+</div>
+
+
 
 <script src="script.js"></script>
 
 </body>
+
 </html>
